@@ -1,0 +1,94 @@
+# Controfy NVR - Docker Swarm stack for deployment via Portainer
+#
+# Deploy: Portainer > Stacks > Add stack > paste this file (or point Portainer
+# at this repo/path), fill in the environment variables below, then Deploy.
+#
+# IMPORTANT - Docker Swarm hardware limitation:
+# Swarm services do NOT support `devices`, `privileged`, `cap_add`/`cap_drop`,
+# `security_opt` or `group_add`. That means Coral/GPU/NPU passthrough for
+# hardware-accelerated detection and decoding does NOT work through this
+# stack. If the target host has a Coral/GPU/NPU you want to use, run Frigate
+# there as a standalone container (Portainer "Containers > Add container" on
+# that endpoint, or plain `docker compose`) instead of as a Swarm service.
+# This stack is suitable for CPU-only detection/decoding, or as a starting
+# point once hardware is involved.
+#
+# Because Frigate keeps its sqlite database and recordings on local disk and
+# is not designed to run multiple replicas, this stack pins both services to
+# a single node with a placement constraint.
+
+version: "3.8"
+
+services:
+  frigate:
+    image: ghcr.io/blakeblackshear/frigate:stable
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+      FRIGATE_RTSP_PASSWORD: ${FRIGATE_RTSP_PASSWORD}
+      FRIGATE_MQTT_HOST: mqtt
+    networks:
+      - controfy-net
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${FRIGATE_CONFIG_DIR:-/srv/controfy-nvr/config}:/config
+      - ${FRIGATE_STORAGE_DIR:-/srv/controfy-nvr/storage}:/media/frigate
+      - type: tmpfs
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000 # 1GB cache for in-progress recording segments
+      - type: tmpfs
+        target: /dev/shm
+        tmpfs:
+          size: 536870912 # 512MB; recalculate for your camera count/resolution
+    ports:
+      - target: 8971
+        published: 8971
+        protocol: tcp
+        mode: host
+      - target: 8554
+        published: 8554
+        protocol: tcp
+        mode: host
+      - target: 8555
+        published: 8555
+        protocol: tcp
+        mode: host
+      - target: 8555
+        published: 8555
+        protocol: udp
+        mode: host
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.hostname == ${FRIGATE_NODE_HOSTNAME}
+      restart_policy:
+        condition: any
+        delay: 10s
+      resources:
+        limits:
+          memory: ${FRIGATE_MEMORY_LIMIT:-4G}
+
+  mqtt:
+    image: eclipse-mosquitto:2.0
+    command: mosquitto -c /mosquitto-no-auth.conf
+    networks:
+      - controfy-net
+    ports:
+      - target: 1883
+        published: 1883
+        protocol: tcp
+        mode: host
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.hostname == ${FRIGATE_NODE_HOSTNAME}
+      restart_policy:
+        condition: any
+        delay: 10s
+
+networks:
+  controfy-net:
+    driver: overlay
+    attachable: true

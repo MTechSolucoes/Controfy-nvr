@@ -1,20 +1,12 @@
-<p align="center">
-  <img align="center" alt="logo" src="docs/static/img/branding/frigate.png">
-</p>
-
-# Frigate NVR™ - Realtime Object Detection for IP Cameras
+# Controfy NVR - Realtime Object Detection for IP Cameras
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-<a href="https://hosted.weblate.org/engage/frigate-nvr/">
-<img src="https://hosted.weblate.org/widget/frigate-nvr/language-badge.svg" alt="Translation status" />
-</a>
-
-\[English\] | [简体中文](https://github.com/blakeblackshear/frigate/blob/dev/README_CN.md)
+Controfy NVR is a private, internal fork of [Frigate NVR](https://github.com/blakeblackshear/frigate), maintained by [MTech Soluções em Tecnologia](https://www.mtech.net.br). It is not affiliated with, sponsored by, or endorsed by Frigate, Inc.
 
 A complete and local NVR designed for [Home Assistant](https://www.home-assistant.io) with AI object detection. Uses OpenCV and Tensorflow to perform realtime object detection locally for IP cameras.
 
-Use of a GPU or AI accelerator is highly recommended. AI accelerators will outperform even the best CPUs with very little overhead. See Frigate's supported [object detectors](https://docs.frigate.video/configuration/object_detectors/).
+Use of a GPU or AI accelerator is highly recommended. AI accelerators will outperform even the best CPUs with very little overhead. See the upstream project's supported [object detectors](https://docs.frigate.video/configuration/object_detectors/).
 
 - Tight integration with Home Assistant via a [custom component](https://github.com/blakeblackshear/frigate-hass-integration)
 - Designed to minimize resource use and maximize performance by only looking for objects when and where it is necessary
@@ -29,20 +21,14 @@ Use of a GPU or AI accelerator is highly recommended. AI accelerators will outpe
 
 ## Documentation
 
-View the documentation at https://docs.frigate.video
-
-## Donations
-
-If you would like to make a donation to support development, please use [Github Sponsors](https://github.com/sponsors/blakeblackshear).
+This fork currently relies on the upstream documentation at https://docs.frigate.video, since the core functionality is unchanged.
 
 ## License
 
 This project is licensed under the **MIT License**.
 
-- **Code:** The source code, configuration files, and documentation in this repository are available under the [MIT License](LICENSE). You are free to use, modify, and distribute the code as long as you include the original copyright notice.
-- **Trademarks:** The "Frigate" name, the "Frigate NVR" brand, and the Frigate logo are **trademarks of Frigate, Inc.** and are **not** covered by the MIT License.
-
-Please see our [Trademark Policy](TRADEMARK.md) for details on acceptable use of our brand assets.
+- **Code:** The source code, configuration files, and documentation in this repository are available under the [MIT License](LICENSE), originally from the Frigate NVR project. You are free to use, modify, and distribute the code as long as you include the original copyright notice.
+- **Trademarks:** The "Frigate" name, the "Frigate NVR" brand, and the Frigate logo are **trademarks of Frigate, Inc.** and are **not** covered by the MIT License. This project does not use those marks or the Frigate logo; see [Frigate's Trademark Policy](TRADEMARK.md) for details.
 
 ## Screenshots
 
@@ -70,14 +56,8 @@ Please see our [Trademark Policy](TRADEMARK.md) for details on acceptable use of
 <img width="800" alt="Built-in mask and zone editor" src="https://github.com/blakeblackshear/frigate/assets/569905/d7885fc3-bfe6-452f-b7d0-d957cb3e31f5">
 </div>
 
-## Translations
-
-We use [Weblate](https://hosted.weblate.org/projects/frigate-nvr/) to support language translations. Contributions are always welcome.
-
-<a href="https://hosted.weblate.org/engage/frigate-nvr/">
-<img src="https://hosted.weblate.org/widget/frigate-nvr/multi-auto.svg" alt="Translation status" />
-</a>
-
 ---
 
-**Copyright © 2026 Frigate, Inc.**
+Based on [Frigate NVR](https://github.com/blakeblackshear/frigate), Copyright © 2026 Frigate, Inc.
+
+**Controfy NVR fork maintained by MTech Soluções em Tecnologia.**
